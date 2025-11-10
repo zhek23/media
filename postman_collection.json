@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "Media API (PHP)",
+    "_postman_id": "c3f8e1c4-3a2b-4c7a-9b3f-48b2f2c2b7b1",
+    "description": "Коллекция для тестирования Media REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List media",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/media",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "media"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get media by id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/media/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "media",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create media",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"filename\": \"file_abc.jpg\", \"original_name\": \"abc.jpg\", \"mime_type\": \"image/jpeg\", \"size\": 12345}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/media",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "media"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update media",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"filename\": \"file_xyz.jpg\", \"original_name\": \"xyz.jpg\", \"mime_type\": \"image/jpeg\", \"size\": 54321}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/media/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "media",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete media",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/media/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "media",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/media_api"
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    }
+  ]
+}

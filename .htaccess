@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Optional: adjust this if your project folder name or virtual host changes.
+# Example: if served at http://localhost/media_api/, set RewriteBase /media_api/
+# If served at a vhost root (e.g., http://api.local/), you can comment this out.
+RewriteBase /media_api/
+
+# Send everything under /api/... to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ index.php?path=$1 [QSA,NC,L]
